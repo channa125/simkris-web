@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Sermons / Media - SIMKRIS BUGCA Church</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+		<script src="https://cdn.tailwindcss.com"></script>
+		<style>body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}</style>
+	</head>
+	<body class="bg-yellow-50 text-slate-800">
+		<header class="sticky top-0 z-40 bg-yellow-50/90 backdrop-blur border-b border-slate-200">
+			<nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="flex h-16 items-center justify-between">
+					<div class="flex items-center gap-3">
+						<img src="assets/simkris-logo.svg" alt="SIMKRIS BUGCA Church logo" class="h-10 w-10 rounded-md border border-black bg-yellow-300" />
+						<a href="/church/index.html" class="text-lg sm:text-xl font-semibold text-slate-900 uppercase tracking-wide">SIMKRIS BUGCA Church</a>
+					</div>
+					<div class="hidden md:flex items-center gap-2 flex-wrap">
+						<a href="/church/index.html" class="inline-flex items-center mx-1 px-4 py-2 rounded-full text-sm font-semibold text-black hover:bg-yellow-200">Home</a>
+						<a href="/church/about.html" class="inline-flex items-center mx-1 px-4 py-2 rounded-full text-sm font-semibold text-black hover:bg-yellow-200">About Us</a>
+						<a href="/church/ministries.html" class="inline-flex items-center mx-1 px-4 py-2 rounded-full text-sm font-semibold text-black hover:bg-yellow-200">Ministries</a>
+						<a href="/church/events.html" class="inline-flex items-center mx-1 px-4 py-2 rounded-full text-sm font-semibold text-black hover:bg-yellow-200">Events</a>
+						<a href="/church/sermons.html" class="inline-flex items-center mx-1 px-4 py-2 rounded-full text-sm font-semibold bg-black text-white">Sermons / Media</a>
+						<a href="/church/contact.html" class="inline-flex items-center mx-1 px-4 py-2 rounded-full text-sm font-semibold text-black hover:bg-yellow-200">Contact</a>
+					</div>
+				</div>
+			</nav>
+		</header>
+
+		<main>
+			<section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+				<div class="max-w-3xl mb-8">
+					<h1 class="text-3xl font-bold text-slate-900 uppercase tracking-wide">Sermons / Media</h1>
+					<p class="mt-2 text-slate-600">Watch and be encouraged</p>
+				</div>
+				<div class="grid gap-6 md:grid-cols-3">
+					<script>
+						const sermons = [
+							{ title: 'Hope in Uncertain Times', speaker: 'Ps. Daniel Rivera', date: 'Oct 27', thumb: 'https://img.youtube.com/vi/ysz5S6PUM-U/hqdefault.jpg' },
+							{ title: 'Walking by Faith', speaker: 'Ps. Anna Lee', date: 'Nov 3', thumb: 'https://img.youtube.com/vi/oUFJJNQGwhk/hqdefault.jpg' },
+							{ title: 'The Joy of Generosity', speaker: 'Ps. Mark Chen', date: 'Nov 10', thumb: 'https://img.youtube.com/vi/aqz-KE-bpKQ/hqdefault.jpg' }
+						];
+						document.write(sermons.map(s => `
+							<div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow transition">
+								<img alt="${s.title}" class="w-full h-44 object-cover" src="${s.thumb}" />
+								<div class="p-5">
+									<h3 class="font-semibold">${s.title}</h3>
+									<p class="text-sm text-slate-600">${s.speaker} • ${s.date}</p>
+									<button class="mt-3 inline-flex items-center rounded-full bg-yellow-500 px-4 py-2 text-sm font-semibold text-black">Watch</button>
+								</div>
+							</div>
+						`).join(''));
+					</script>
+				</div>
+			</section>
+		</main>
+
+		<footer class="mt-16 border-t border-slate-200 bg-yellow-50">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+				<div>
+					<div class="flex items-center gap-3 mb-3">
+						<img src="assets/simkris-logo.svg" alt="SIMKRIS BUGCA Church logo" class="h-8 w-8 rounded-md border border-black bg-yellow-300" />
+						<span class="font-semibold uppercase">SIMKRIS BUGCA Church</span>
+					</div>
+					<p class="text-sm text-slate-600">A warm, welcoming community pursuing Jesus together.</p>
+				</div>
+				<div>
+					<h4 class="font-semibold mb-3">Visit Us</h4>
+					<p class="text-sm text-slate-600">123 Hope Street, Riverside</p>
+					<p class="text-sm text-slate-600">Sundays 10:00 AM</p>
+				</div>
+				<div>
+					<h4 class="font-semibold mb-3">Contact</h4>
+					<p class="text-sm text-slate-600">info@simkrisbugca.org</p>
+					<p class="text-sm text-slate-600">+63 912 345 6789</p>
+				</div>
+				<div>
+					<h4 class="font-semibold mb-3">Follow</h4>
+					<div class="flex gap-3">
+						<a href="#" class="text-slate-600 hover:text-slate-900">Facebook</a>
+						<a href="#" class="text-slate-600 hover:text-slate-900">YouTube</a>
+						<a href="#" class="text-slate-600 hover:text-slate-900">Instagram</a>
+					</div>
+				</div>
+			</div>
+			<div class="py-4 text-center text-sm text-slate-500">© <script>document.write(new Date().getFullYear());</script> SIMKRIS BUGCA Church. All rights reserved.</div>
+		</footer>
+	</body>
+	</html>
+
+

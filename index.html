@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>SIMKRIS BUGCA CHURCH</title>
+		<meta name="description" content="SIMKRIS BUGCA CHURCH • A joyful community rooted in Christ." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+		<script>
+			// Tailwind runtime config (use default palette; focus on yellow/black/white)
+			tailwind = {};
+			tailwind.config = {
+				theme: { extend: {} }
+			};
+		</script>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<style>
+			html { scroll-behavior: smooth; }
+			:root { color-scheme: light; }
+			body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+			/* subtle fade-up animation */
+			@keyframes fadeUp {
+				from { opacity: 0; transform: translateY(12px); }
+				to { opacity: 1; transform: translateY(0); }
+			}
+			.animate-fadeUp { animation: fadeUp .6s ease-out both; }
+		</style>
+	</head>
+	<body class="bg-yellow-50 text-slate-800">
+		<noscript>
+			<div style="padding:12px;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;margin:8px;border-radius:8px;">
+				This site requires JavaScript to run. Please enable JavaScript.
+			</div>
+		</noscript>
+		<div id="root">Loading…</div>
+
+		<!-- React + Router + Babel (pinned versions) -->
+		<script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+		<script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+		<script crossorigin src="https://cdn.jsdelivr.net/npm/react-router-dom@6.26.2/umd/react-router-dom.development.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.23.10/babel.min.js"></script>
+
+		<!-- App Code -->
+		<script type="text/babel" data-presets="react">
+			// Basic error surface to avoid blank page
+			window.addEventListener('error', function (e) {
+				const root = document.getElementById('root');
+				if (!root) return;
+				const msg = (e && e.message) ? e.message : 'Unknown error';
+				root.innerHTML = '<div style="padding:12px;border:1px solid #fecaca;background:#fee2e2;color:#7f1d1d;border-radius:8px;margin:12px;font-family:Inter,system-ui;white-space:pre-wrap;">Runtime error: ' + msg + '</div>';
+			});
+
+			if (!window.React || !window.ReactDOM) {
+				document.getElementById('root').innerHTML = '<div style="padding:12px;border:1px solid #fecaca;background:#fee2e2;color:#7f1d1d;border-radius:8px;margin:12px;font-family:Inter,system-ui;">Failed to load React libraries from CDN. Please check your internet connection.</div>';
+			}
+			if (!window.ReactRouterDOM) {
+				document.getElementById('root').innerHTML = '<div style="padding:12px;border:1px solid #fff1a6;background:#fff8db;color:#7a5b00;border-radius:8px;margin:12px;font-family:Inter,system-ui;">Router library not loaded. Navigation disabled temporarily.</div>';
+				// Provide minimal globals to prevent crash
+				window.ReactRouterDOM = {
+					HashRouter: ({ children }) => React.createElement(React.Fragment, null, children),
+					Routes: ({ children }) => React.createElement(React.Fragment, null, children),
+					Route: ({ element }) => element,
+					Link: (props) => React.createElement('a', { href: '#', ...props }, props.children),
+					NavLink: (props) => React.createElement('a', { href: '#', ...props }, props.children),
+					useLocation: () => ({ pathname: '/' })
+				};
+			}
+			const {
+				useState,
+				useEffect,
+				useMemo,
+				useCallback,
+				Fragment
+			} = React;
+			const {
+				HashRouter,
+				Routes,
+				Route,
+				Link,
+				NavLink,
+				useLocation
+			} = ReactRouterDOM;
+
+			// Utility: Active link classes (pill-style buttons)
+			const navLinkClass = ({ isActive }) =>
+				`inline-flex items-center mx-1 px-4 py-2 rounded-full text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-300 ${
+					isActive
+						? 'bg-black text-white'
+						: 'text-black hover:bg-yellow-200'
+				}`;
+
+			// Navbar
+			function Navbar() {
+				const [open, setOpen] = useState(false);
+				const location = useLocation();
+				useEffect(() => { setOpen(false); }, [location.pathname]);
+
+				const onHomeClick = (e) => {
+					e.preventDefault();
+					if (location.pathname !== '/') {
+						window.location.hash = '#/';
+						// allow route to mount then scroll
+						setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 0);
+					} else {
+						window.scrollTo({ top: 0, behavior: 'smooth' });
+					}
+				};
+
+				return (
+					<header className="sticky top-0 z-40 bg-yellow-50/90 backdrop-blur border-b border-slate-200">
+						<nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+							<div className="flex h-16 items-center justify-between">
+								<div className="flex items-center gap-3">
+									<img src="assets/simkris-logo.svg" alt="SIMKRIS BUGCA Church logo" className="h-10 w-10 rounded-md border border-black bg-yellow-300" />
+									<Link to="/" className="text-lg sm:text-xl font-semibold text-slate-900 uppercase tracking-wide">
+										SIMKRIS BUGCA Church
+									</Link>
+								</div>
+								<div className="hidden md:flex items-center gap-2 flex-wrap">
+									<a href="/church/index.html" onClick={onHomeClick} className={navLinkClass({ isActive: true })}>Home</a>
+									<a href="/church/about.html" className={navLinkClass({ isActive: false })}>About Us</a>
+									<a href="/church/ministries.html" className={navLinkClass({ isActive: false })}>Ministries</a>
+									<a href="/church/events.html" className={navLinkClass({ isActive: false })}>Events</a>
+									<a href="/church/sermons.html" className={navLinkClass({ isActive: false })}>Sermons / Media</a>
+									<a href="/church/contact.html" className={navLinkClass({ isActive: false })}>Contact</a>
+								</div>
+								<button aria-label="Open Menu" onClick={() => setOpen(v => !v)} className="md:hidden inline-flex items-center rounded-md p-2 text-slate-700 hover:bg-yellow-100">
+									<svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+									</svg>
+								</button>
+							</div>
+						</nav>
+						{open && (
+							<div className="md:hidden border-t border-slate-200">
+								<div className="flex flex-col gap-2 px-4 pb-4 pt-2">
+									<a href="/church/index.html" onClick={onHomeClick} className={navLinkClass({ isActive: true })}>Home</a>
+									<a href="/church/about.html" className={navLinkClass({ isActive: false })}>About Us</a>
+									<a href="/church/ministries.html" className={navLinkClass({ isActive: false })}>Ministries</a>
+									<a href="/church/events.html" className={navLinkClass({ isActive: false })}>Events</a>
+									<a href="/church/sermons.html" className={navLinkClass({ isActive: false })}>Sermons / Media</a>
+									<a href="/church/contact.html" className={navLinkClass({ isActive: false })}>Contact</a>
+                                </div>
+							</div>
+						)}
+					</header>
+				);
+			}
+
+			// Footer
+			function Footer() {
+				return (
+					<footer className="mt-16 border-t border-slate-200 bg-yellow-50">
+						<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+							<div>
+									<div className="flex items-center gap-3 mb-3">
+									<img src="assets/simkris-logo.svg" alt="SIMKRIS BUGCA Church logo" className="h-8 w-8 rounded-md border border-black bg-yellow-300" />
+									<span className="font-semibold uppercase">SIMKRIS BUGCA Church</span>
+								</div>
+								<p className="text-sm text-slate-600">A warm, welcoming community pursuing Jesus together.</p>
+							</div>
+							<div>
+								<h4 className="font-semibold mb-3">Visit Us</h4>
+								<p className="text-sm text-slate-600">123 Hope Street, Riverside</p>
+								<p className="text-sm text-slate-600">Sundays 10:00 AM</p>
+							</div>
+							<div>
+								<h4 className="font-semibold mb-3">Contact</h4>
+								<p className="text-sm text-slate-600">info@simkrisbugca.org</p>
+								<p className="text-sm text-slate-600">+63 912 345 6789</p>
+							</div>
+							<div>
+								<h4 className="font-semibold mb-3">Follow</h4>
+								<div className="flex gap-3">
+									<a href="#" className="text-slate-600 hover:text-slate-900">Facebook</a>
+									<a href="#" className="text-slate-600 hover:text-slate-900">YouTube</a>
+									<a href="#" className="text-slate-600 hover:text-slate-900">Instagram</a>
+								</div>
+							</div>
+						</div>
+						<div className="py-4 text-center text-sm text-slate-500">© {new Date().getFullYear()} SIMKRIS BUGCA Church. All rights reserved.</div>
+					</footer>
+				);
+			}
+
+			// Layout with scroll to top on route change
+			function ScrollToTop() {
+				const { pathname } = useLocation();
+				useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+				return null;
+			}
+
+			function PageSection({ title, subtitle, children }) {
+				return (
+					<section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+						<div className="max-w-3xl mb-8">
+							<h2 className="text-2xl sm:text-3xl font-bold text-slate-900">{title}</h2>
+							{subtitle && <p className="mt-2 text-slate-600">{subtitle}</p>}
+						</div>
+						<div className="animate-fadeUp">{children}</div>
+					</section>
+				);
+			}
+
+			// Pages (Home only)
+			function HomePage() {
+				return (
+					<main>
+						{/* Hero - uniform yellow */}
+						<section className="relative overflow-hidden bg-yellow-50">
+							<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+								<div className="max-w-3xl text-center mx-auto">
+									<p className="text-yellow-600 font-semibold tracking-wide uppercase">Join us every Sunday at 10 AM</p>
+									<h1 className="mt-4 text-4xl sm:text-6xl font-extrabold leading-tight text-black">
+										Welcome to <span className="block">SIMKRIS <span className="text-yellow-600">BUGCA</span> Church</span>
+									</h1>
+									<div className="mt-8 flex items-center justify-center gap-4">
+										<a href="#top" onClick={(e)=>{e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'});}} className="inline-flex items-center rounded-full bg-black px-8 py-3 text-white font-semibold shadow hover:bg-black/90 transition">
+											Learn More
+										</a>
+										<a href="/church/contact.html" className="inline-flex items-center rounded-full border-2 border-black px-8 py-3 text-black font-semibold hover:bg-black hover:text-white transition">
+											Contact
+										</a>
+									</div>
+								</div>
+							</div>
+						</section>
+						{/* End of home content */}
+					</main>
+				);
+			}
+
+			// Removed other pages for index-only site
+
+			function App() {
+				return (
+					<HashRouter>
+						<ScrollToTop />
+						<Navbar />
+						<BackToTopButton />
+						<Routes>
+							<Route path="/" element={<HomePage />} />
+						</Routes>
+						<Footer />
+					</HashRouter>
+				);
+			}
+
+			function BackToTopButton() {
+				const [visible, setVisible] = React.useState(false);
+				React.useEffect(() => {
+					const onScroll = () => setVisible(window.scrollY > 300);
+					onScroll();
+					window.addEventListener('scroll', onScroll, { passive: true });
+					return () => window.removeEventListener('scroll', onScroll);
+				}, []);
+				const onClick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+				if (!visible) return null;
+				return (
+					<button
+						onClick={onClick}
+						aria-label="Back to top"
+						className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full border-2 border-yellow-400 bg-black px-4 py-3 text-white shadow-lg hover:bg-black/90 transition"
+					>
+						<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+							<path d="M12 4l-7 7h4v7h6v-7h4z" />
+						</svg>
+						<span className="hidden sm:inline">Top</span>
+					</button>
+				);
+			}
+
+			const root = ReactDOM.createRoot(document.getElementById('root'));
+			root.render(<App />);
+		</script>
+	</body>
+	</html>
+
